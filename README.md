@@ -12,13 +12,13 @@ npx serve public
 
 ## Files
 
-- `public/` is the site. Netlify publishes this folder as it is.
-- `netlify.toml` holds the redirects, caching and security headers.
+- `public/` is the site. The host publishes this folder as it is.
+- `vercel.json` holds the redirects, caching and security headers. `netlify.toml` holds the same for Netlify, until the move to Vercel is finished.
 - `AGENTS.md` holds the design and code rules. Read it before you change anything.
 
 ## When you change something
 
-- **A script inside an HTML file:** the browser only runs scripts whose hash is listed in `netlify.toml`. Print the new hashes and update the `script-src` line:
+- **A script inside an HTML file:** the browser only runs scripts whose hash is listed in `vercel.json` and `netlify.toml`. Print the new hashes and update both:
 
   ```sh
   node scripts/csp-hashes.mjs
