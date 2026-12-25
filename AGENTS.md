@@ -20,6 +20,7 @@ A simple, one-page personal site. Keep it short. When in doubt, leave it out.
 ## Content
 
 - Backend and systems first.
+- When you change the text or links on the page, change `public/llms.txt` too.
 - Keep to the facts that are already on the page. Ask before you add a personal detail.
 - This repository is public. Never commit secrets, `.env` files, private notes or personal instructions.
 

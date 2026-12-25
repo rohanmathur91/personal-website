@@ -1,7 +1,8 @@
 [build]
   publish = "public"
 
-# Pages from the old site.
+# Pages from the old site. Any other address that does not exist goes to the home page through public/404.html.
+# A "/*" rule cannot do that, because Netlify ignores it: the home page matches it too.
 [[redirects]]
   from = "/blogs.html"
   to = "/"
