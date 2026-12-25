@@ -1,8 +1,8 @@
-# rohanmathur.netlify.app
+# rohanmathur.vercel.app
 
 My personal site. One page of plain HTML and CSS, with no build step.
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/a09c0e49-95b3-4e33-ac54-41760adec979/deploy-status)](https://app.netlify.com/sites/rohanmathur/deploys)
+[![Vercel](https://img.shields.io/github/deployments/rohanmathur91/personal-website/Production?label=vercel&logo=vercel)](https://github.com/rohanmathur91/personal-website/deployments)
 
 ## Run it
 
@@ -12,13 +12,13 @@ npx serve public
 
 ## Files
 
-- `public/` is the site. The host publishes this folder as it is.
-- `vercel.json` holds the redirects, caching and security headers. `netlify.toml` holds the same for Netlify, until the move to Vercel is finished.
+- `public/` is the site. Vercel publishes this folder as it is.
+- `vercel.json` holds the redirects, caching and security headers.
 - `AGENTS.md` holds the design and code rules. Read it before you change anything.
 
 ## When you change something
 
-- **A script inside an HTML file:** the browser only runs scripts whose hash is listed in `vercel.json` and `netlify.toml`. Print the new hashes and update both:
+- **A script inside an HTML file:** the browser only runs scripts whose hash is listed in `vercel.json`. Print the new hashes and update the `script-src` line:
 
   ```sh
   node scripts/csp-hashes.mjs

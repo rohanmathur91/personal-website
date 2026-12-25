@@ -6,7 +6,7 @@ This is a one-page personal site. Everything on it is also in this file, except 
 
 ## Links
 
-- [Website](https://rohanmathur.netlify.app/)
+- [Website](https://rohanmathur.vercel.app/)
 - [GitHub](https://github.com/rohanmathur91)
 - [LinkedIn](https://linkedin.com/in/rohanmathur91)
 - [Twitter](https://twitter.com/rohanmathur91)
