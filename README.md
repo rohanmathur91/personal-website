@@ -1,6 +1,6 @@
-# rohanmathur.vercel.app
+# rohanmathur.in
 
-[![Vercel](https://img.shields.io/github/checks-status/rohanmathur91/personal-website/master?label=vercel&logo=vercel)](https://rohanmathur.vercel.app)
+[![Vercel](https://img.shields.io/github/checks-status/rohanmathur91/personal-website/master?label=vercel&logo=vercel)](https://rohanmathur.in)
 
 ## Run it
 
