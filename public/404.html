@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <!-- Use the visitor's saved theme before the first paint. -->
+  <script>document.querySelector('meta[name=color-scheme]').content = localStorage.getItem('color-scheme') || 'light dark'</script>
+
+  <title>Page not found · Rohan Mathur</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fira-code-v1.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Fira Code";
+      src: url("/fonts/fira-code-v1.woff2") format("woff2");
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    :root { color-scheme: light dark; }
+    :root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+    :root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+    body {
+      margin: 0;
+      padding: clamp(24px, 13vh, 120px) 24px 48px;
+      background: light-dark(#fff, #1c1c1c);
+      color: light-dark(#333, #e4e4e4);
+      font: 400 .9375rem/1.6 "Fira Code", ui-monospace, monospace;
+      letter-spacing: -.01em;
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 12px; font-size: 1.625rem; font-weight: 600; line-height: 1.2; }
+    p { margin: 0; }
+
+    a {
+      color: inherit;
+      text-decoration: underline 1px light-dark(#a9bdf0, #4a639b);
+      text-underline-offset: 4px;
+    }
+    a:hover { text-decoration-color: light-dark(#6484e0, #7391d0); }
+    :focus-visible { outline: 2px solid light-dark(#1d4ed8, #8ab4ff); outline-offset: 4px; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p><a href="/" target="_blank" rel="noopener" aria-describedby="new-tab">Go to the home page</a></p>
+  </main>
+  <p id="new-tab" hidden>Opens in a new tab</p>
+</body>
+</html>
