@@ -1,9 +1,9 @@
-// Prints the hash of each inline script in public/, and fails if netlify.toml does not list it.
+// Prints the hash of each inline script in public/, and fails if vercel.json does not list it.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
-const config = readFileSync(new URL('netlify.toml', root), 'utf8')
+const config = readFileSync(new URL('vercel.json', root), 'utf8')
 const hashes = new Set()
 
 for (const file of readdirSync(new URL('public/', root)).filter((name) => name.endsWith('.html'))) {
@@ -15,6 +15,6 @@ for (const file of readdirSync(new URL('public/', root)).filter((name) => name.e
 
 for (const hash of hashes) {
   const listed = config.includes(hash)
-  console.log(hash, listed ? 'ok' : 'MISSING from netlify.toml')
+  console.log(hash, listed ? 'ok' : 'MISSING from vercel.json')
   if (!listed) process.exitCode = 1
 }

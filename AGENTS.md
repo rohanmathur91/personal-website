@@ -28,5 +28,5 @@ A simple, one-page personal site. Keep it short. When in doubt, leave it out.
 
 - Plain HTML and CSS, with as little JavaScript as possible. No framework, no build step, no third-party requests.
 - Follow [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance), [web.dev performance](https://web.dev/performance) and [web.dev accessibility](https://web.dev/accessibility).
-- After you change an inline script, run `node scripts/csp-hashes.mjs` and update the hashes in `netlify.toml`. Without this, the browser blocks the script.
+- After you change an inline script, run `node scripts/csp-hashes.mjs` and update the hashes in `vercel.json`. Without this, the browser blocks the script.
 - Before a release: Lighthouse performance and accessibility at 100, under 100 KB in total, and a check by keyboard, at 200% text size and at 320px wide.
