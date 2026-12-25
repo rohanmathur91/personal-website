@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <!-- Use the visitor's saved theme before the first paint. -->
+  <script>document.querySelector('meta[name=color-scheme]').content = localStorage.getItem('color-scheme') || 'light dark'</script>
+
+  <title>Rohan Mathur</title>
+  <meta name="description" content="Rohan Mathur is a Senior Software Engineer at BrowserStack. Understanding systems, bit by bit!">
+  <link rel="canonical" href="https://rohanmathur.netlify.app/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fira-code-v1.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rohanmathur.netlify.app/">
+  <meta property="og:title" content="Rohan Mathur">
+  <meta property="og:description" content="Senior Software Engineer at BrowserStack. Understanding systems, bit by bit!">
+  <meta property="og:image" content="https://rohanmathur.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rohan Mathur. Understanding systems, bit by bit!">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    @font-face {
+      font-family: "Fira Code";
+      src: url("/fonts/fira-code-v1.woff2") format("woff2");
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    /* A system font with the same measurements, so nothing moves when Fira Code arrives. */
+    @font-face {
+      font-family: "Fira Code Fallback";
+      src: local("Menlo"), local("Roboto Mono"), local("DejaVu Sans Mono"), local("Courier New");
+      ascent-override: 99%;
+      descent-override: 32.2%;
+      line-gap-override: 0%;
+    }
+
+    :root {
+      color-scheme: light dark;
+      --background: light-dark(#fff, #1c1c1c);
+      --text: light-dark(#333, #e4e4e4);
+      --text-quiet: light-dark(#6b6b6b, #a0a0a0);
+      --hover: light-dark(#f3f3f3, #2a2a2a);
+      --underline: light-dark(#a9bdf0, #4a639b);
+      --underline-hover: light-dark(#6484e0, #7391d0);
+      --focus: light-dark(#1d4ed8, #8ab4ff);
+    }
+
+    :root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+    :root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+    *, ::before, ::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 400 .9375rem/1.6 "Fira Code", "Fira Code Fallback", ui-monospace, monospace;
+      letter-spacing: -.01em;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, dl, dd, ul { margin: 0; padding: 0; font: inherit; }
+    ul { list-style: none; }
+
+    a {
+      color: inherit;
+      text-decoration: underline 1px var(--underline);
+      text-underline-offset: 4px;
+    }
+    a:hover { text-decoration-color: var(--underline-hover); }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .page {
+      width: fit-content;
+      max-width: min(100%, 45rem);
+      margin: auto;
+      padding: clamp(24px, 13vh, 120px) 32px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      min-width: 0;
+      font-size: clamp(1.625rem, 1.2rem + 2vw, 2.375rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .theme {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: -10px -12px -10px 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .theme:hover { background: var(--hover); }
+    .theme svg { width: 20px; height: 20px; }
+
+    /* Show the icon and the label of the current theme only. */
+    .theme .dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .theme .light { display: none; }
+      .theme .dark { display: block; }
+    }
+    :root:has(meta[name="color-scheme"][content="light"]) .theme {
+      .light { display: block; }
+      .dark { display: none; }
+    }
+    :root:has(meta[name="color-scheme"][content="dark"]) .theme {
+      .light { display: none; }
+      .dark { display: block; }
+    }
+    @media (scripting: none) { .theme { display: none; } }
+
+    dl { display: grid; gap: 22px; }
+    /* The label moves above its text when the text would get less than 11rem. */
+    dl > div { display: flex; flex-wrap: wrap; }
+    dt { flex: 0 0 6.5rem; }
+    dd { flex: 1 1 11rem; min-width: 0; }
+    dt, h2 { color: var(--text-quiet); }
+
+    .connect { margin-top: 48px; text-align: center; }
+    .connect h2 { margin-bottom: 12px; }
+    .connect ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+
+    .nowrap { white-space: nowrap; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) { .page { padding-inline: 24px; } }
+    @media (max-width: 480px) {
+      dt { flex-basis: 5rem; }
+      .connect ul { column-gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Rohan Mathur</h1>
+      <button class="theme" type="button">
+        <svg class="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>
+        <span class="light visually-hidden">Switch to dark theme</span>
+        <span class="dark visually-hidden">Switch to light theme</span>
+      </button>
+    </header>
+
+    <main>
+      <dl>
+        <div>
+          <dt>About</dt>
+          <dd>Understanding systems, <span class="nowrap">bit by bit!</span></dd>
+        </div>
+        <div>
+          <dt>Now</dt>
+          <dd>Senior Software Engineer at <a href="https://www.browserstack.com/" target="_blank" rel="noopener" aria-describedby="new-tab">BrowserStack</a></dd>
+        </div>
+      </dl>
+
+      <section class="connect">
+        <h2>Connect with me</h2>
+        <ul>
+          <li><a href="https://github.com/rohanmathur91" target="_blank" rel="noopener" aria-describedby="new-tab">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/rohanmathur91" target="_blank" rel="noopener" aria-describedby="new-tab">LinkedIn</a></li>
+          <li><a href="https://twitter.com/rohanmathur91" target="_blank" rel="noopener" aria-describedby="new-tab">Twitter</a></li>
+          <li><a href="https://rohanmathur.hashnode.dev" target="_blank" rel="noopener" aria-describedby="new-tab">Blog</a></li>
+          <li><a href="mailto:mathurrohan04@gmail.com">Email</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <p id="new-tab" hidden>Opens in a new tab</p>
+
+  <script>
+    {
+      const key = 'color-scheme'
+      const meta = document.querySelector('meta[name=color-scheme]')
+      const systemDark = matchMedia('(prefers-color-scheme: dark)')
+
+      document.querySelector('.theme').addEventListener('click', () => {
+        const system = systemDark.matches ? 'dark' : 'light'
+        const current = meta.content === 'light dark' ? system : meta.content
+        const next = current === 'dark' ? 'light' : 'dark'
+
+        // Back on the system theme: forget the choice and follow the system again.
+        meta.content = next === system ? 'light dark' : next
+        if (next === system) localStorage.removeItem(key)
+        else localStorage.setItem(key, next)
+      })
+
+      // Keep other open tabs in step.
+      addEventListener('storage', (event) => {
+        if (event.key === key || event.key === null) meta.content = event.newValue || 'light dark'
+      })
+    }
+  </script>
+</body>
+</html>
