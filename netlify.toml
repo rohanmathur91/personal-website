@@ -1,26 +1,18 @@
 [build]
   publish = "public"
 
-# Pages from the old site.
+# Programs look for files here. Answer "not found" instead of sending them the home page.
 [[redirects]]
-  from = "/blogs.html"
+  from = "/.well-known/*"
   to = "/"
-  status = 301
+  status = 404
 
+# Any other address that does not exist goes to the home page. This includes the old pages.
+# 302 and not 301, so browsers do not remember it if a real page is added there later.
 [[redirects]]
-  from = "/projects.html"
+  from = "/*"
   to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/blogs"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/projects"
-  to = "/"
-  status = 301
+  status = 302
 
 [[headers]]
   for = "/*"
