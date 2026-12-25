@@ -43,10 +43,10 @@
 
     :root {
       color-scheme: light dark;
-      --background: light-dark(#fff, #1c1c1c);
+      --background: light-dark(#fff, #141414);
       --text: light-dark(#333, #e4e4e4);
       --text-quiet: light-dark(#6b6b6b, #a0a0a0);
-      --hover: light-dark(#f3f3f3, #2a2a2a);
+      --hover: light-dark(#f3f3f3, #232323);
       --underline: light-dark(#a9bdf0, #4a639b);
       --underline-hover: light-dark(#6484e0, #7391d0);
       --focus: light-dark(#1d4ed8, #8ab4ff);
@@ -100,9 +100,11 @@
 
     h1 {
       min-width: 0;
+      margin-left: -.07em; /* The R has empty space on its left. This lines it up with the rows below. */
       font-size: clamp(1.625rem, 1.2rem + 2vw, 2.375rem);
       font-weight: 600;
       line-height: 1.2;
+      word-spacing: -.25em; /* A Fira Code space is as wide as a letter, too wide at this size. */
     }
 
     .theme {
