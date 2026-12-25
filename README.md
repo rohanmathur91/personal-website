@@ -1,8 +1,6 @@
 # rohanmathur.vercel.app
 
-My personal site. One page of plain HTML and CSS, with no build step.
-
-[![Vercel](https://img.shields.io/github/deployments/rohanmathur91/personal-website/Production?label=vercel&logo=vercel)](https://github.com/rohanmathur91/personal-website/deployments)
+[![Vercel](https://img.shields.io/github/checks-status/rohanmathur91/personal-website/master?label=vercel&logo=vercel)](https://rohanmathur.vercel.app)
 
 ## Run it
 
