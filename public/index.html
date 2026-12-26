@@ -230,7 +230,7 @@
       })
     }
 
-    // Do not count a browser that has the va-disable flag. The README tells how to set it.
+    // Do not count a browser that has the va-disable flag in localStorage.
     window.va = (...args) => (window.vaq ||= []).push(args)
     window.va('beforeSend', (event) => localStorage.getItem('va-disable') ? null : event)
   </script>
