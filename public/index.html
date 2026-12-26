@@ -229,6 +229,12 @@
         if (event.key === key || event.key === null) meta.content = event.newValue || 'light dark'
       })
     }
+
+    // Do not count a browser that has the va-disable flag in localStorage.
+    window.va = (...args) => (window.vaq ||= []).push(args)
+    window.va('beforeSend', (event) => localStorage.getItem('va-disable') ? null : event)
   </script>
+  <!-- Vercel Web Analytics. It loads last, so it does not slow the page. -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
